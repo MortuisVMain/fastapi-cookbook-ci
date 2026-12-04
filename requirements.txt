@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy[asyncio]
+aiosqlite
+pydantic
+httpx
+pytest
+pytest-cov
+black
+isort
+flake8
+flake8-bugbear
+flake8-pie
+mypy
+bandit[toml]
