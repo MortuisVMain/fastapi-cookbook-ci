@@ -1,4 +1,4 @@
-name: CI Quality Gates
+name: CI
 
 on:
   push:
@@ -10,7 +10,7 @@ on:
 
 jobs:
   flake8:
-    name: Flake8 (PEP 8 + Bugbear + Pie)
+    name: flake8
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +24,7 @@ jobs:
         run: flake8 src tests
 
   black:
-    name: Black (Code Formatting)
+    name: black
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         run: black --check --diff src tests
 
   isort:
-    name: Isort (Import Sorting)
+    name: isort
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
         run: isort --check-only --diff src tests
 
   mypy:
-    name: Mypy (Static Type Checking)
+    name: mypy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -66,7 +66,7 @@ jobs:
         run: mypy src tests
 
   bandit:
-    name: Bandit (Security Audit)
+    name: bandit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -80,7 +80,7 @@ jobs:
         run: bandit -c pyproject.toml -r src
 
   pytest:
-    name: Pytest (Tests + Coverage Gate)
+    name: pytest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -90,5 +90,5 @@ jobs:
           cache: "pip"
       - name: Install dependencies
         run: pip install -r requirements.txt
-      - name: Run pytest with coverage
+      - name: Run pytest
         run: pytest -v --cov=src --cov-report=term-missing --cov-fail-under=90 tests
