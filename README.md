@@ -30,9 +30,9 @@ uvicorn src.main:app --reload
 | --- | --- | --- |
 | Formatting | `black --check --diff src tests` | Единый стиль кода (длина строки 88) |
 | Imports | `isort --check-only --diff src tests` | Сортировка и группировка импортов (`profile = "black"`) |
-| Lint | `flake8 src tests` | PEP 8, `flake8-bugbear` (B008/B043), `flake8-pie` |
+| Lint | `flake8 src tests` | PEP 8 и `flake8-bugbear` (B008/B043) |
 | Typing | `mypy src tests` | Строгая статическая типизация (`strict = true`, `pydantic.mypy`) |
-| Security | `bandit -c pyproject.toml -r src` | SAST-анализ исходного кода на уязвимости |
+| Security | `bandit -c pyproject.toml -r src` | Поиск небезопасных конструкций в исходниках |
 | Tests & Coverage | `pytest -v --cov=src --cov-fail-under=90 tests` | 23 автотеста API, пагинации и отката транзакций |
 
 ### Примеры запросов (`curl`)
